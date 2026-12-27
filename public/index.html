@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C1PH3R5T0RM | HTB writeups</title>
+<link rel="icon" href="assets/logo.jpg">
+<style>
+:root{--bg:#000;--panel:#10080a;--line:#3a1519;--text:#f4e9ea;--dim:#a98f92;--red:#ff3b45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg) linear-gradient(rgba(255,59,69,.05) 1px,transparent 1px) 0 0/100% 32px;color:var(--text);font:16px/1.6 ui-monospace,Consolas,monospace}
+main,nav,footer{max-width:900px;margin:auto;padding:16px}
+nav{display:flex;gap:20px;align-items:center;border-bottom:1px solid var(--line)}
+nav b{margin-right:auto;color:var(--red)}
+a{color:var(--text);text-decoration:none}
+a:hover,a:focus-visible{color:var(--red)}
+header{text-align:center;padding:16px 0 32px}
+header img{width:min(340px,80%);mix-blend-mode:screen}
+h1{position:absolute;left:-9999px}
+h2{color:var(--red);margin:48px 0 16px}
+.prompt{color:var(--dim);min-height:1.6em}
+.prompt::after{content:"_";color:var(--red);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px;font:inherit}
+input{flex:1;min-width:200px}
+input:focus,select:focus{outline:2px solid var(--red)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 10px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+.row:hover,.row:focus-visible{background:var(--panel);border-left-color:var(--red)}
+.row span{color:var(--dim)}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:10px 16px;background:var(--panel)}
+.links a:hover{border-color:var(--red)}
+.links img{width:28px;height:28px;border-radius:50%}
+.tg{background:#fff;padding:1px}
+footer{color:var(--dim);border-top:1px solid var(--line);margin-top:48px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prompt::after{animation:none}}
+</style>
+</head>
+<body>
+<nav><b>C1PH3R5T0RM</b><a href="#writeups">Writeups</a><a href="#about">About</a></nav>
+<main>
+<header>
+<img src="assets/logo.jpg" alt="C1PH3R5T0RM logo">
+<h1>C1PH3R5T0RM HTB writeups</h1>
+<div class="prompt" id="typed"></div>
+</header>
+
+<section id="writeups">
+<h2>Writeups</h2>
+<div class="bar">
+<input id="q" type="search" placeholder="Search (press /)" aria-label="Search writeups">
+<select id="os" aria-label="Operating system"><option value="">All systems</option><option>Linux</option><option>Windows</option></select>
+<select id="level" aria-label="Difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Insane</option></select>
+</div>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+</section>
+
+<!-- EDIT ABOUT ME HERE -->
+<section id="about">
+<h2>About me</h2>
+<p>I'm SudoC4T, also known as C1PH3R5T0RM. I write up retired Hack The Box machines, step by step, from recon to root, so others can learn from them.</p>
+<div class="links">
+<a href="https://t.me/SudoC4T" target="_blank" rel="noopener"><img class="tg" src="assets/telegram.svg" alt="">Telegram @SudoC4T</a>
+<a href="https://t.me/+DR16rFtaZ182YjY1" target="_blank" rel="noopener"><img src="assets/logo.jpg" alt="">Join my channel</a>
+</div>
+</section>
+</main>
+<footer>For education only. Test only systems you have permission to test.</footer>
+<script>
+const items = [{"file": "Cohort.html", "title": "HTB Cohort \u2014 Rooted \u00b7 C1PH3R5T0RM", "os": "Linux", "level": "Easy"}, {"file": "Failstation.html", "title": "HTB FailStation \u2014 Rooted | C1PH3R5T0RM", "os": "Linux", "level": "Hard"}, {"file": "Spindle.html", "title": "SPINDLE :: HTB WRITEUP \u2014 C1PH3R5T0RM | SudoC4T", "os": "Linux", "level": "Easy"}];
+const $ = id => document.getElementById(id);
+function draw(){
+  const q = $("q").value.toLowerCase();
+  const found = items.filter(i => i.title.toLowerCase().includes(q)
+    && (!$("os").value || i.os === $("os").value)
+    && (!$("level").value || i.level === $("level").value));
+  $("list").replaceChildren(...found.map(i => {
+    const a = document.createElement("a"), s = document.createElement("span");
+    a.className = "row";
+    a.href = "w/" + encodeURIComponent(i.file);
+    a.textContent = i.title;
+    s.textContent = i.os + ", " + i.level;
+    a.append(s);
+    return a;
+  }));
+  $("count").textContent = found.length ? found.length + " of " + items.length + " writeups"
+    : items.length ? "No writeup matches. Clear the filters." : "No writeups yet.";
+}
+["q","os","level"].forEach(id => $(id).addEventListener("input", draw));
+addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+});
+const line = "sudoc4t@htb:~$ ls ./writeups";
+let n = matchMedia("(prefers-reduced-motion: reduce)").matches ? line.length : 0;
+(function type(){ $("typed").textContent = line.slice(0, n); if (n++ < line.length) setTimeout(type, 55); })();
+draw();
+</script>
+</body>
+</html>
