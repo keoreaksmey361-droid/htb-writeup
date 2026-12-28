@@ -1,0 +1,7 @@
+# Retired boxes only, one file name per line (no .html)
+Cohort
+Failstation
+Spindle
+Autopilot
+DutyBound
+Enigma
