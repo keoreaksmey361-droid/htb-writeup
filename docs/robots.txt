@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cipherstorm.dpdns.org/sitemap.xml
