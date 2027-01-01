@@ -63,13 +63,29 @@ def main():
     (OUT / "index.html").write_text(page.replace("__DATA__", data), encoding="utf-8")
 
     domain_file = ROOT / "domain.txt"
-    if domain_file.exists():
-        domain = domain_file.read_text(encoding="utf-8").strip()
-        if domain:
-            (OUT / "CNAME").write_text(domain + "\n", encoding="utf-8")
+    domain = domain_file.read_text(encoding="utf-8").strip() if domain_file.exists() else ""
+    if domain:
+        (OUT / "CNAME").write_text(domain + "\n", encoding="utf-8")
+        base = f"https://{domain}"
+        (OUT / "robots.txt").write_text(
+            f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8"
+        )
+        urls = [base + "/"] + [f"{base}/w/{i['file']}" for i in items]
+        body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+        (OUT / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{body}</urlset>\n",
+            encoding="utf-8",
+        )
 
     print(f"built {len(items)} writeup(s) into {OUT}")
+    for f in ROOT.glob("google*.html"):
+        shutil.copy(f, OUT / f.name)
 
 
 if __name__ == "__main__":
     main()
+
+import shutil
+shutil.copytree(ROOT / 'static', OUT, dirs_exist_ok=True)
